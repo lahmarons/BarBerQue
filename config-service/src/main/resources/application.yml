@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: config-service
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/lahmarons/BarBerQue.git
+          search-paths: config-repo
+          default-label: main
+          clone-on-start: true
+
+server:
+  port: 8888
