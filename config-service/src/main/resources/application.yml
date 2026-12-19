@@ -6,7 +6,7 @@ spring:
       server:
         git:
           uri: https://github.com/lahmarons/BarBerQue.git
-          search-paths: config-repo
+          search-paths: config-service/src/main/resources/config-repo
           default-label: main
           clone-on-start: true
 
