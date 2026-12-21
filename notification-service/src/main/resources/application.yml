@@ -1,0 +1,6 @@
+# Configuration locale minimale : le reste vient de config-service (config-repo/notification-service.yml)
+spring:
+  application:
+    name: notification-service
+  config:
+    import: configserver:http://localhost:8888

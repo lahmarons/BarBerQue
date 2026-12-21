@@ -1,0 +1,6 @@
+# Configuration locale minimale : le reste vient de config-service (config-repo/file-service.yml)
+spring:
+  application:
+    name: file-service
+  config:
+    import: configserver:http://localhost:8888

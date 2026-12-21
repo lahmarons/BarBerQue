@@ -10,3 +10,8 @@ spring:
             locator:
               enabled: true
               lower-case-service-id: true
+
+# Même secret qu'auth-service : la Gateway vérifie elle-même les JWT
+barberflow:
+  jwt:
+    secret: ${JWT_SECRET}

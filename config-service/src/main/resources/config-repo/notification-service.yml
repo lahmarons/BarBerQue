@@ -1,0 +1,39 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/barberflow_notification?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        # un message qui provoque une erreur n'est pas remis indéfiniment dans la file
+        default-requeue-rejected: false
+  # SMTP : les identifiants viennent de variables d'environnement (jamais de GitHub)
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+barberflow:
+  mail:
+    # false : les notifications sont enregistrées sans envoi d'email (démo sans SMTP)
+    actif: ${MAIL_ACTIF:false}
+    expediteur: ${MAIL_USERNAME:no-reply@barberflow.tn}

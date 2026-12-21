@@ -1,0 +1,25 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/barberflow_file?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # le schéma est géré par Flyway
+    show-sql: false
+  # RabbitMQ (communication asynchrone vers notification-service)
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+barberflow:
+  file:
+    # un client appelé qui ne se présente pas passe ABSENT après ce délai
+    delai-absence-minutes: 5
+    # fréquence de la vérification (tâche planifiée), en millisecondes
+    verification-absence-ms: 60000
