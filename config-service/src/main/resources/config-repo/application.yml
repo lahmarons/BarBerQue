@@ -2,3 +2,9 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+# Commun à tous les services qui ont une base de données :
+# la session JPA se ferme à la fin de la couche service (bonne pratique),
+# ce qui évite des requêtes SQL cachées pendant la sérialisation JSON.
+spring:
+  jpa:
+    open-in-view: false
